@@ -1,0 +1,132 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import { withBase } from '../../utils/url';
+
+const cookiesHref = withBase('/politica-de-cookies/');
+---
+
+<section id="reservar" class="pb-20 md:pb-28" aria-labelledby="reservar-titulo">
+  <div class="container-site">
+    <div
+      class="reveal reveal--up grid gap-8 rounded-2xl bg-soft p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:gap-16 lg:p-14"
+      data-booking
+    >
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-4">Reserva online</p>
+        <h2 id="reservar-titulo" class="text-section md:text-section-lg">Pide tu cita online</h2>
+        <p class="mt-5 text-[1.02rem] text-body">
+          Consulta la disponibilidad de nuestros profesionales y reserva tu <strong>cita</strong> a través de Doctoralia.
+        </p>
+      </div>
+
+      <div>
+        <div class="flex flex-col items-start gap-4" data-booking-intro>
+          <a href={site.doctoraliaUrl} target="_blank" rel="nofollow noopener" class="btn-primary" data-booking-load>
+            <Icon name="calendar" class="size-5" />
+            Ver disponibilidad
+          </a>
+          <p class="text-sm text-body">
+            Al pulsar se cargará el sistema de reservas de Doctoralia, un servicio externo que puede usar sus propias
+            cookies.{' '}
+            <a href={cookiesHref} class="font-medium text-accent underline underline-offset-2">Más información</a>.
+          </p>
+        </div>
+
+        <div
+          class="outline-none"
+          role="region"
+          aria-label="Reserva online con Doctoralia"
+          tabindex="-1"
+          hidden
+          data-booking-panel
+        >
+          <p class="text-sm text-body" role="status" data-booking-status>Cargando la reserva online…</p>
+          <p class="text-sm text-body" hidden data-booking-error>
+            No se ha podido cargar la reserva online.{' '}
+            <a
+              href={site.doctoraliaUrl}
+              target="_blank"
+              rel="nofollow noopener"
+              class="font-medium text-accent underline underline-offset-2">Reserva tu cita en Doctoralia</a
+            >.
+          </p>
+        </div>
+      </div>
+
+      <template data-booking-template>
+        <a
+          class="zl-facility-url"
+          href={site.doctoraliaUrl}
+          rel="nofollow"
+          hidden
+          data-zlw-facility={site.doctoraliaFacility}
+          data-zlw-type="facility-big-with-saas-only"
+          data-zlw-saas-only="true"
+          data-zlw-a11y-title="Widget de reserva de citas médicas">Reservar cita en Doctoralia</a
+        >
+      </template>
+    </div>
+  </div>
+</section>
+
+<script>
+  const WIDGET_SRC = 'https://platform.docplanner.com/js/widget.js';
+  const WIDGET_SCRIPT_ID = 'zl-widget-s';
+  const LOAD_TIMEOUT_MS = 15000;
+
+  const showError = (root: HTMLElement) => {
+    root.querySelector('[data-booking-status]')?.remove();
+    root.querySelector('.zl-facility-url')?.remove();
+    root.querySelector('[data-booking-error]')?.removeAttribute('hidden');
+  };
+
+  // widget.js (código oficial de Doctoralia) sustituye cada enlace .zl-facility-url por el iframe del
+  // widget, pero solo al ejecutarse: se inyecta de nuevo en cada carga para que funcione también tras
+  // navegar con el ClientRouter.
+  const loadWidget = (root: HTMLElement) => {
+    const panel = root.querySelector<HTMLElement>('[data-booking-panel]');
+    const template = root.querySelector<HTMLTemplateElement>('[data-booking-template]');
+    if (!panel || !template) return;
+
+    root.querySelector('[data-booking-intro]')?.setAttribute('hidden', '');
+    panel.append(template.content.cloneNode(true));
+    panel.hidden = false;
+    panel.focus();
+
+    const observer = new MutationObserver(() => {
+      const iframe = panel.querySelector('iframe');
+      if (!iframe) return;
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      iframe.addEventListener('load', () => panel.querySelector('[data-booking-status]')?.remove(), { once: true });
+    });
+    observer.observe(panel, { childList: true });
+
+    const fail = () => {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      showError(root);
+    };
+    const timeout = window.setTimeout(fail, LOAD_TIMEOUT_MS);
+
+    document.getElementById(WIDGET_SCRIPT_ID)?.remove();
+    const script = document.createElement('script');
+    script.id = WIDGET_SCRIPT_ID;
+    script.src = WIDGET_SRC;
+    script.async = true;
+    script.addEventListener('error', fail);
+    document.body.append(script);
+  };
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-booking]').forEach((root) => {
+      root.querySelector('[data-booking-load]')?.addEventListener('click', (event) => {
+        const e = event as MouseEvent;
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        loadWidget(root);
+      });
+    });
+  });
+</script>

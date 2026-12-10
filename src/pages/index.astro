@@ -6,6 +6,7 @@ import TwoColumn from '../components/sections/TwoColumn.astro';
 import ProcessList from '../components/sections/ProcessList.astro';
 import TeamSection from '../components/sections/TeamSection.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
+import BookingSection from '../components/sections/BookingSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 
 import heroHome from '../assets/images/hero-home.jpeg';
@@ -72,6 +73,8 @@ const city = isPending(site.city) ? '' : ` en ${site.city}`;
   <TeamSection variant="preview" />
 
   <Testimonials />
+
+  <BookingSection />
 
   <ContactSection />
 </BaseLayout>

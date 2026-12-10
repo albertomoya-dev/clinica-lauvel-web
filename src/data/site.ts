@@ -33,6 +33,10 @@ export const site = {
   instagramUrl: 'https://www.instagram.com/clinicalauvel/',
   twitterHandle: 'PENDIENTE_TWITTER',
 
+  // Ficha de Doctoralia y su identificador para el widget de reserva (BookingSection.astro).
+  doctoraliaUrl: 'https://www.doctoralia.es/clinicas/clinica-lauvel',
+  doctoraliaFacility: 'clinica-lauvel',
+
   rgpdOwner: 'Laura Velasco Zambrano',
   legalName: 'Laura Velasco Zambrano',
   cif: '49524024X',

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ContactForm from '../components/sections/ContactForm.astro';
 import MapEmbed from '../components/sections/MapEmbed.astro';
+import BookingSection from '../components/sections/BookingSection.astro';
 import Icon from '../components/ui/Icon.astro';
 
 import { site, isPending } from '../data/site';
@@ -80,6 +81,8 @@ import heroContactoWide2x from '../assets/images/hero-contacto-wide-2x.jpeg';
       </div>
     </div>
   </section>
+
+  <BookingSection />
 
   <MapEmbed />
 </BaseLayout>
