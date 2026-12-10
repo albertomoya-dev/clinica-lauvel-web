@@ -23,6 +23,7 @@ Web corporativa de **Clínica LAUVEL**, centro multidisciplinar de **Logopedia, 
 - Fuentes: `@fontsource/dm-sans` (cuerpo/eyebrow/botones) + `@fontsource/baloo-2` (display/titulares; sustituta libre de Aloevera Display)
 - Carrusel testimonios: **JS vanilla con scroll-snap** (sin dependencias)
 - Formulario: **Web3Forms** (`PUBLIC_WEB3FORMS_KEY` en `.env`; ya configurada)
+- Reserva online: widget oficial de **Doctoralia** en `BookingSection.astro` (home y contacto). Solo se carga al pulsar «Ver disponibilidad» (nada de Doctoralia antes del clic; explicado en la política de cookies). La CSP de `vercel.json` permite `platform.docplanner.com` (script) y `widgets.doctoralia.es` (iframe); cualquier embed nuevo de terceros necesita su dominio ahí
 - SEO: `@astrojs/sitemap`, metas/OG en `src/components/seo/`, JSON-LD `MedicalClinic`
 - Sin framework JS de islas: interactividad con **JS vanilla en `<script>`** de componentes Astro
 
@@ -78,9 +79,11 @@ El mapa de contacto usa el embed oficial de la ficha de Google (`site.mapEmbedUr
 
 - `npm run import-images` — importa/recorta las imágenes de `images-reference/` a `src/assets/images/`
 - `npm run generate-og` — genera `public/og-default.jpg` a partir del SVG del logo
+- `npm run generate-favicon` — genera los favicons desde `src/assets/images/logo-lv.svg` (el LV sin el marco, vectorizado del logo): `favicon.svg` verde que pasa a blanco en modo oscuro, ICO/PNG verdes sobre transparente y `apple-touch-icon.png` con fondo blanco. En `BaseLayout.astro` el `<link>` del ICO debe declarar `sizes="32x32"`: si declara 16x16, Chrome lo prefiere al SVG y se pierde la variante oscura
 - `npm run logo:black` / `npm run logo:thicken` — variantes de procesado del logo
 - `npm run remove-white-bg` — elimina fondo blanco de una imagen
 - `npm run fetch-reviews` — descarga las reseñas de Google (Places API New) a `src/data/google-reviews.json`. Requiere `GOOGLE_PLACES_API_KEY` (sin `PUBLIC_`) en `.env`; `GOOGLE_PLACE_ID` es opcional (se resuelve por dirección). Sin key no hace nada. El workflow `.github/workflows/refresh-reviews.yml` lo ejecuta cada lunes y commitea los cambios, lo que dispara el redeploy en Vercel. Si `google-reviews.json` tiene reseñas, `testimonials.ts` las usa en lugar de los placeholders.
+- Mientras no haya API key, las reseñas se actualizan **a mano** en `src/data/google-reviews.json`: ordenadas de la más reciente a la más antigua y con fecha «Mes de AAAA» (las relativas tipo «Hace 3 semanas» caducan). `testimonials.ts` muestra como mucho 10, con texto y de 4–5★. Excluir reseñas de personas vinculadas a la clínica.
 
 Son herramientas puntuales de mantenimiento, no parte del build.
 
