@@ -33,7 +33,9 @@ const sitemapHref = withBase('/sitemap-index.xml');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href={faviconHref} sizes="16x16 32x32 48x48" />
+    {/* sizes="32x32" en el ICO es necesario: si declara 16x16, Chrome lo prefiere al SVG y se pierde la variante para modo oscuro. */}
+    <link rel="icon" type="image/x-icon" href={faviconHref} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" type="image/png" href={withBase('/favicon-48.png')} sizes="48x48" />
     <link rel="icon" type="image/png" href={withBase('/favicon-192.png')} sizes="192x192" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
