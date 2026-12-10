@@ -23,7 +23,7 @@ Web corporativa de **Clínica LAUVEL**, centro multidisciplinar de **Logopedia, 
 - Fuentes: `@fontsource/dm-sans` (cuerpo/eyebrow/botones) + `@fontsource/baloo-2` (display/titulares; sustituta libre de Aloevera Display)
 - Carrusel testimonios: **JS vanilla con scroll-snap** (sin dependencias)
 - Formulario: **Web3Forms** (`PUBLIC_WEB3FORMS_KEY` en `.env`; ya configurada)
-- Reserva online: widget oficial de **Doctoralia** en `BookingSection.astro` (home y contacto). Solo se carga al pulsar «Ver disponibilidad» (nada de Doctoralia antes del clic; explicado en la política de cookies). La CSP de `vercel.json` permite `platform.docplanner.com` (script) y `widgets.doctoralia.es` (iframe); cualquier embed nuevo de terceros necesita su dominio ahí
+- Reserva online: widget oficial de **Doctoralia** en `BookingSection.astro` (home y contacto). Se carga sola al acercarse a la sección (IntersectionObserver con 400px de margen): quien no baja hasta ella no contacta con Doctoralia. Comprobado en diciembre de 2026: no instala cookies ni usa almacenamiento, pero contacta con `platform.docplanner.com`, `widgets.doctoralia.es`, `js.sentry-cdn.com` y un píxel en S3; la política de cookies lo explica y hay que actualizarla si eso cambia. La CSP de `vercel.json` permite `platform.docplanner.com` (script) y `widgets.doctoralia.es` (iframe); cualquier embed nuevo de terceros necesita su dominio ahí
 - SEO: `@astrojs/sitemap`, metas/OG en `src/components/seo/`, JSON-LD `MedicalClinic`
 - Sin framework JS de islas: interactividad con **JS vanilla en `<script>`** de componentes Astro
 
