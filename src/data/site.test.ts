@@ -23,6 +23,10 @@ describe('site data', () => {
     expect(isPending('')).toBe(false);
   });
 
+  it('points the booking widget at the clinic profile on Doctoralia', () => {
+    expect(site.doctoraliaUrl).toBe(`https://www.doctoralia.es/clinicas/${site.doctoraliaFacility}`);
+  });
+
   it('computes primary CTA label based on firstConsultFree', () => {
     expect(primaryCtaLabel).toBe('Primera consulta gratuita');
   });
