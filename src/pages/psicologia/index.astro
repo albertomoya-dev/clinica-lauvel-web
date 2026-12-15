@@ -4,7 +4,7 @@ import Hero from '../../components/sections/Hero.astro';
 import PsychologyIndex from '../../components/sections/PsychologyIndex.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
 
-import { site, isPending } from '../../data/site';
+import { site, isPending, primaryCtaLabel } from '../../data/site';
 import { withBase } from '../../utils/url';
 import heroPsicologia from '../../assets/images/hero-psicologia-adultos.jpeg';
 import heroPsicologiaWide from '../../assets/images/hero-psicologia-adultos-wide.jpeg';
@@ -19,6 +19,7 @@ const city = isPending(site.city) ? '' : ` en ${site.city}`;
 >
   <Hero
     split
+    cta={{ label: primaryCtaLabel, href: '/contacto/#reservar' }}
     title={`Psicología${city}`}
     image={heroPsicologia}
     imageWide={heroPsicologiaWide}

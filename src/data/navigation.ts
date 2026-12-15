@@ -28,3 +28,30 @@ export const legalNav: NavItem[] = [
   { label: 'Política de cookies', href: withBase('/politica-de-cookies/') },
   { label: 'Accesibilidad', href: withBase('/accesibilidad/') },
 ];
+
+const breadcrumbNames: Record<string, string> = {
+  'quienes-somos': 'Quiénes somos',
+  logopedia: 'Logopedia',
+  pedagogia: 'Pedagogía',
+  psicologia: 'Psicología',
+  infantil: 'Psicología infantil',
+  adultos: 'Psicología adultos',
+  fisioterapia: 'Fisioterapia',
+  contacto: 'Contacto',
+  'aviso-legal': 'Aviso legal',
+  'politica-de-privacidad': 'Política de privacidad',
+  'politica-de-cookies': 'Política de cookies',
+  accesibilidad: 'Accesibilidad',
+};
+
+export function getBreadcrumbs(pathname: string): NavItem[] {
+  const path = pathname.replace(withBase('/'), '/').replace(/^\//, '').replace(/\/$/, '');
+  const segments = path ? path.split('/') : [];
+  return [
+    { label: 'Home', href: withBase('/') },
+    ...segments.map((segment, i) => ({
+      label: breadcrumbNames[segment] || segment,
+      href: withBase(`/${segments.slice(0, i + 1).join('/')}/`),
+    })),
+  ];
+}

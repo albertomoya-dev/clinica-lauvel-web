@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { withBase } from '../../utils/url';
+import { getBreadcrumbs } from '../../data/navigation';
 
 interface Props {
   title: string;
@@ -49,6 +50,8 @@ const wideSrcset = imageWide
     ].join(', ')
   : undefined;
 
+const breadcrumbs = split ? getBreadcrumbs(Astro.url.pathname) : [];
+
 const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 ---
 
@@ -78,10 +81,32 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAA
     class:list={[
       'container-site relative z-10',
       compact ? 'pt-32 pb-10 md:pt-36 md:pb-20' : 'pt-36 pb-20',
-      split && 'lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:pb-16',
+      split && 'lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:pb-20',
     ]}
   >
-    <div>
+    <div class:list={[split && 'reveal reveal--up']}>
+      {
+        breadcrumbs.length > 1 && (
+          <nav aria-label="Ruta de navegación" class="mb-5">
+            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm text-white/80">
+              {breadcrumbs.map((crumb, i) =>
+                i < breadcrumbs.length - 1 ? (
+                  <li class="flex items-center gap-2">
+                    <a href={crumb.href} class="transition-colors hover:text-gold">
+                      {crumb.label}
+                    </a>
+                    <span aria-hidden="true">/</span>
+                  </li>
+                ) : (
+                  <li aria-current="page" class="text-white">
+                    {crumb.label}
+                  </li>
+                ),
+              )}
+            </ol>
+          </nav>
+        )
+      }
       <h1
         class:list={[
           'max-w-4xl font-display font-medium text-white',
@@ -93,7 +118,14 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAA
       {
         (cta || secondaryCta) && (
           <div class:list={['flex flex-wrap gap-3', compact ? 'mt-6 md:mt-9' : 'mt-9']}>
-            {cta && <a href={ctaHref} class="btn-primary">{cta.label}</a>}
+            {cta && (
+              <a
+                href={ctaHref}
+                class:list={['btn-primary', split && 'lg:bg-white lg:text-ink lg:hover:bg-gold lg:hover:text-white']}
+              >
+                {cta.label}
+              </a>
+            )}
             {secondaryCta && (
               <a
                 href={secondaryHref}
@@ -108,19 +140,22 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAA
     </div>
     {
       split && (
-        <picture class="hidden lg:block">
-          <source media="(max-width: 1023px)" srcset={BLANK_GIF} />
-          <Image
-            src={image}
-            alt={imageAlt}
-            widths={[480, 720, 960]}
-            sizes="(min-width: 1024px) 34rem, 1px"
-            class="aspect-[4/5] h-[min(36rem,64svh)] w-auto rounded-2xl object-cover"
-            style={`object-position: ${imagePosition}`}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </picture>
+        <div class="reveal reveal--right relative hidden lg:block">
+          <div class="absolute inset-0 translate-x-5 translate-y-5 rounded-2xl border border-gold/80" aria-hidden="true" />
+          <picture class="relative block">
+            <source media="(max-width: 1023px)" srcset={BLANK_GIF} />
+            <Image
+              src={image}
+              alt={imageAlt}
+              widths={[560, 840, 1120]}
+              sizes="(min-width: 1024px) 40rem, 1px"
+              class="aspect-[4/5] h-[min(40rem,70svh)] w-auto rounded-2xl object-cover"
+              style={`object-position: ${imagePosition}`}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
       )
     }
   </div>

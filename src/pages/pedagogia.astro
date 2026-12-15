@@ -8,7 +8,7 @@ import StrongText from '../components/ui/StrongText.astro';
 
 import { pedagogiaTreatments } from '../data/treatments';
 import { neaePedagogia } from '../data/neae';
-import { site, isPending } from '../data/site';
+import { site, isPending, primaryCtaLabel } from '../data/site';
 import heroPedagogia from '../assets/images/hero-pedagogia.jpeg';
 import heroPedagogiaWide from '../assets/images/hero-pedagogia-wide.jpeg';
 import heroPedagogiaWide2x from '../assets/images/hero-pedagogia-wide-2x.jpeg';
@@ -26,7 +26,7 @@ const intro = [
   title={`Pedagogía y reeducación pedagógica${city} | Clínica LAUVEL`}
   description={`Pedagogía en ${site.city}: reeducación pedagógica y dificultades de aprendizaje (dislexia, TDAH y técnicas de estudio), en coordinación con familias y centros educativos.`}
 >
-  <Hero split title={`Pedagogía${city}`} image={heroPedagogia} imageWide={heroPedagogiaWide} imageWide2x={heroPedagogiaWide2x} imageAlt="Pedagogo de Clínica LAUVEL en una sesión con tarjetas didácticas" />
+  <Hero split cta={{ label: primaryCtaLabel, href: '/contacto/#reservar' }} title={`Pedagogía${city}`} image={heroPedagogia} imageWide={heroPedagogiaWide} imageWide2x={heroPedagogiaWide2x} imageAlt="Pedagogo de Clínica LAUVEL en una sesión con tarjetas didácticas" />
 
   <section class="py-20 md:py-24">
     <div class="container-site">
