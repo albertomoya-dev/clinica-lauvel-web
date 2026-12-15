@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import TwoColumn from '../components/sections/TwoColumn.astro';
 import TreatmentGrid from '../components/sections/TreatmentGrid.astro';
 import NeaeCta from '../components/sections/NeaeCta.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
@@ -12,6 +13,7 @@ import { site, isPending } from '../data/site';
 import heroLogopedia from '../assets/images/hero-logopedia.jpeg';
 import heroLogopediaWide from '../assets/images/hero-logopedia-wide.jpeg';
 import heroLogopediaWide2x from '../assets/images/hero-logopedia-wide-2x.jpeg';
+import logopediaConsulta from '../assets/images/logopedia-consulta.jpeg';
 
 const city = isPending(site.city) ? '' : ` en ${site.city}`;
 
@@ -26,15 +28,14 @@ const intro = [
   title={isPending(site.city) ? 'Logopedia infantil y de adultos | Clínica LAUVEL' : `Logopeda en ${site.city} | Clínica LAUVEL`}
   description={`Logopeda en ${site.city} para bebés, niños, adolescentes y adultos: motricidad orofacial, lenguaje, habla, voz y deglución. Enfoque basado en la evidencia.`}
 >
-  <Hero title={`Logopedia${city}`} image={heroLogopedia} imageWide={heroLogopediaWide} imageWide2x={heroLogopediaWide2x} imageAlt="Sala de logopedia de Clínica LAUVEL con materiales didácticos" />
+  <Hero title={`Logopedia${city}`} image={heroLogopedia} imageWide={heroLogopediaWide} imageWide2x={heroLogopediaWide2x} imageAlt="Logopeda de Clínica LAUVEL en sesión con un niño frente al espejo" />
 
-  <section class="py-20 md:py-24">
-    <div class="container-site">
-      <div class="reveal reveal--up mx-auto flex max-w-3xl flex-col gap-5 text-center text-[1.05rem] text-body">
-        {intro.map((p) => <p><StrongText text={p} /></p>)}
-      </div>
-    </div>
-  </section>
+  <TwoColumn
+    image={logopediaConsulta}
+    imageAlt="Consulta de Clínica LAUVEL con mesa de trabajo, estanterías con libros y juegos y rincón infantil"
+  >
+    {intro.map((p) => <p><StrongText text={p} /></p>)}
+  </TwoColumn>
 
   <TreatmentGrid
     title="Tratamientos de logopedia"

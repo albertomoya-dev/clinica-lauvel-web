@@ -6,7 +6,9 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 
 import { site, isPending } from '../../data/site';
 import { withBase } from '../../utils/url';
-import heroPsicologia from '../../assets/images/hero-psicologia.jpg';
+import heroPsicologia from '../../assets/images/hero-psicologia-adultos.jpeg';
+import heroPsicologiaWide from '../../assets/images/hero-psicologia-adultos-wide.jpeg';
+import heroPsicologiaWide2x from '../../assets/images/hero-psicologia-adultos-wide-2x.jpeg';
 
 const city = isPending(site.city) ? '' : ` en ${site.city}`;
 ---
@@ -15,7 +17,13 @@ const city = isPending(site.city) ? '' : ` en ${site.city}`;
   title={`Psicólogos${city} | Terapia infantil, adolescentes y adultos`}
   description={`Psicólogos en ${site.city} para niños, adolescentes y adultos: ansiedad, gestión emocional, autoestima, neurodesarrollo, terapia familiar y bienestar emocional. Pide tu valoración.`}
 >
-  <Hero title={`Psicología${city}`} image={heroPsicologia} imageAlt="Consulta de psicología en Clínica LAUVEL" />
+  <Hero
+    title={`Psicología${city}`}
+    image={heroPsicologia}
+    imageWide={heroPsicologiaWide}
+    imageWide2x={heroPsicologiaWide2x}
+    imageAlt="Psicóloga de Clínica LAUVEL atendiendo a una paciente en consulta"
+  />
 
   <PsychologyIndex
     eyebrow="Nuestros servicios"
