@@ -14,6 +14,7 @@ interface Props {
   imageWide?: ImageMetadata;
   imageWide2x?: ImageMetadata;
   imagePosition?: string;
+  split?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   imageWide,
   imageWide2x,
   imagePosition = 'center',
+  split = false,
 } = Astro.props;
 const resolveHref = (href: string) => (href.startsWith('/') ? withBase(href) : href);
 const ctaHref = cta ? resolveHref(cta.href) : undefined;
@@ -46,15 +48,19 @@ const wideSrcset = imageWide
       ...wide2xEntries.map((img, i) => `${img.src} ${wide2xWidths[i]}w`),
     ].join(', ')
   : undefined;
+
+const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 ---
 
 <section
   class:list={[
     'relative flex items-center overflow-hidden',
     large ? 'min-h-[88svh]' : compact ? 'min-h-[46svh] md:min-h-[68svh]' : 'min-h-[68svh]',
+    split && 'lg:bg-accent',
   ]}
 >
-  <picture>
+  <picture class:list={[split && 'lg:hidden']}>
+    {split && <source media="(min-width: 1024px)" srcset={BLANK_GIF} />}
     {wideSrcset && <source media="(min-width: 768px)" srcset={wideSrcset} sizes="100vw" type="image/webp" />}
     <Image
       src={image}
@@ -67,29 +73,54 @@ const wideSrcset = imageWide
       fetchpriority="high"
     />
   </picture>
-  <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
-  <div class:list={['container-site relative z-10', compact ? 'pt-32 pb-10 md:pt-36 md:pb-20' : 'pt-36 pb-20']}>
-    <h1
-      class:list={[
-        'max-w-4xl font-display font-medium text-white',
-        large ? 'text-[2.5rem] md:text-6xl lg:text-[4.35rem]' : 'text-[2.35rem] md:text-5xl lg:text-[3.9rem]',
-      ]}
-    >
-      {title}
-    </h1>
+  <div class:list={['hero-overlay absolute inset-0', split && 'lg:hidden']} aria-hidden="true"></div>
+  <div
+    class:list={[
+      'container-site relative z-10',
+      compact ? 'pt-32 pb-10 md:pt-36 md:pb-20' : 'pt-36 pb-20',
+      split && 'lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:pb-16',
+    ]}
+  >
+    <div>
+      <h1
+        class:list={[
+          'max-w-4xl font-display font-medium text-white',
+          large ? 'text-[2.5rem] md:text-6xl lg:text-[4.35rem]' : 'text-[2.35rem] md:text-5xl lg:text-[3.9rem]',
+        ]}
+      >
+        {title}
+      </h1>
+      {
+        (cta || secondaryCta) && (
+          <div class:list={['flex flex-wrap gap-3', compact ? 'mt-6 md:mt-9' : 'mt-9']}>
+            {cta && <a href={ctaHref} class="btn-primary">{cta.label}</a>}
+            {secondaryCta && (
+              <a
+                href={secondaryHref}
+                class="inline-flex items-center justify-center gap-2 rounded-md border border-white/80 px-8 py-3.5 font-sans text-base font-medium text-white transition-colors duration-300 hover:bg-white hover:text-ink"
+              >
+                {secondaryCta.label}
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
     {
-      (cta || secondaryCta) && (
-        <div class:list={['flex flex-wrap gap-3', compact ? 'mt-6 md:mt-9' : 'mt-9']}>
-          {cta && <a href={ctaHref} class="btn-primary">{cta.label}</a>}
-          {secondaryCta && (
-            <a
-              href={secondaryHref}
-              class="inline-flex items-center justify-center gap-2 rounded-md border border-white/80 px-8 py-3.5 font-sans text-base font-medium text-white transition-colors duration-300 hover:bg-white hover:text-ink"
-            >
-              {secondaryCta.label}
-            </a>
-          )}
-        </div>
+      split && (
+        <picture class="hidden lg:block">
+          <source media="(max-width: 1023px)" srcset={BLANK_GIF} />
+          <Image
+            src={image}
+            alt={imageAlt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 1024px) 34rem, 1px"
+            class="aspect-[4/5] h-[min(36rem,64svh)] w-auto rounded-2xl object-cover"
+            style={`object-position: ${imagePosition}`}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
       )
     }
   </div>
