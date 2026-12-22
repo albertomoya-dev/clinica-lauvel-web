@@ -8,7 +8,7 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 
 import { psicologiaAdultosTreatments } from '../../data/treatments';
 import { psicologiaAdultosProcess } from '../../data/process';
-import { site, isPending, primaryCtaLabel } from '../../data/site';
+import { site, isPending } from '../../data/site';
 import heroPsicologia from '../../assets/images/hero-psicologia-adultos.jpeg';
 import heroPsicologiaWide from '../../assets/images/hero-psicologia-adultos-wide.jpeg';
 import heroPsicologiaWide2x from '../../assets/images/hero-psicologia-adultos-wide-2x.jpeg';
@@ -22,8 +22,6 @@ const city = isPending(site.city) ? '' : ` en ${site.city}`;
   description={`Psicología para adultos en ${site.city}: ansiedad, depresión, autoestima, perfeccionismo, psicosomática, dependencia emocional, duelo y terapia de pareja. Pide tu valoración.`}
 >
   <Hero
-    split
-    cta={{ label: primaryCtaLabel, href: '/contacto/#reservar' }}
     title={`Psicología adultos${city}`}
     image={heroPsicologia}
     imageWide={heroPsicologiaWide}

@@ -9,7 +9,7 @@ import StrongText from '../components/ui/StrongText.astro';
 
 import { logopediaTreatments } from '../data/treatments';
 import { neaeLogopedia } from '../data/neae';
-import { site, isPending, primaryCtaLabel } from '../data/site';
+import { site, isPending } from '../data/site';
 import heroLogopedia from '../assets/images/hero-logopedia.jpeg';
 import heroLogopediaWide from '../assets/images/hero-logopedia-wide.jpeg';
 import heroLogopediaWide2x from '../assets/images/hero-logopedia-wide-2x.jpeg';
@@ -28,7 +28,7 @@ const intro = [
   title={isPending(site.city) ? 'Logopedia infantil y de adultos | Clínica LAUVEL' : `Logopeda en ${site.city} | Clínica LAUVEL`}
   description={`Logopeda en ${site.city} para bebés, niños, adolescentes y adultos: motricidad orofacial, lenguaje, habla, voz y deglución. Enfoque basado en la evidencia.`}
 >
-  <Hero split cta={{ label: primaryCtaLabel, href: '/contacto/#reservar' }} title={`Logopedia${city}`} image={heroLogopedia} imageWide={heroLogopediaWide} imageWide2x={heroLogopediaWide2x} imageAlt="Logopeda de Clínica LAUVEL en sesión con un niño frente al espejo" />
+  <Hero title={`Logopedia${city}`} image={heroLogopedia} imageWide={heroLogopediaWide} imageWide2x={heroLogopediaWide2x} imageAlt="Logopeda de Clínica LAUVEL en sesión con un niño frente al espejo" />
 
   <TwoColumn
     image={logopediaConsulta}

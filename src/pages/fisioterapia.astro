@@ -6,7 +6,7 @@ import ContactSection from '../components/sections/ContactSection.astro';
 import StrongText from '../components/ui/StrongText.astro';
 
 import { fisioterapiaTreatments } from '../data/treatments';
-import { site, isPending, primaryCtaLabel } from '../data/site';
+import { site, isPending } from '../data/site';
 import heroFisioterapia from '../assets/images/hero-fisioterapia.jpeg';
 import heroFisioterapiaWide from '../assets/images/hero-fisioterapia-wide.jpeg';
 import heroFisioterapiaWide2x from '../assets/images/hero-fisioterapia-wide-2x.jpeg';
@@ -24,8 +24,6 @@ const intro = [
   description={`Fisioterapia en ${site.city}: traumatológica, deportiva y pediátrica, ATM, suelo pélvico y ejercicio terapéutico personalizado. Alivia el dolor y recupérate.`}
 >
   <Hero
-    split
-    cta={{ label: primaryCtaLabel, href: '/contacto/#reservar' }}
     title={`Fisioterapia${city}`}
     image={heroFisioterapia}
     imageWide={heroFisioterapiaWide}
