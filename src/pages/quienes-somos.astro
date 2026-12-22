@@ -1,15 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
-import TwoColumn from '../components/sections/TwoColumn.astro';
 import ServicesGrid from '../components/sections/ServicesGrid.astro';
 import TeamSection from '../components/sections/TeamSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 
 import heroQuienes from '../assets/images/hero-quienes.jpeg';
 import heroQuienesWide2x from '../assets/images/hero-quienes-wide-2x.jpeg';
-import sessionVertical from '../assets/images/session-vertical.jpeg';
-import materials from '../assets/images/materials.jpg';
 
 import { disciplines } from '../data/services';
 import { site, isPending } from '../data/site';
@@ -30,23 +27,21 @@ const city = isPending(site.city) ? '' : ` en ${site.city}`;
     imageAlt="Equipo de Clínica LAUVEL: Daniel, Laura, Pablo y Lucía"
   />
 
-  <TwoColumn
-    title="Un equipo multidisciplinar comprometido con tu bienestar"
-    image={sessionVertical}
-    imageAlt="Daniel Suárez, pedagogo de Clínica LAUVEL, trabajando con tarjetas didácticas"
-    imagePosition="left"
-    smallImage={materials}
-    smallImageAlt="Tarjetas didácticas de animales para terapia del lenguaje"
-  >
-    <p>
-      En LAUVEL creemos en una atención integral y personalizada. Trabajamos desde una visión global del desarrollo,
-      la comunicación, el aprendizaje, la salud emocional y el bienestar físico.
-    </p>
-    <p>
-      Atendemos a bebés, niños, adolescentes y adultos con intervenciones estructuradas, basadas en la evidencia
-      científica y adaptadas a las necesidades de cada persona.
-    </p>
-  </TwoColumn>
+  <section class="py-20 md:py-28">
+    <div class="container-site reveal reveal--up mx-auto max-w-3xl text-center">
+      <h2 class="text-section md:text-section-lg">Un equipo multidisciplinar comprometido con tu bienestar</h2>
+      <div class="mt-6 flex flex-col gap-4 text-[1.05rem] text-body">
+        <p>
+          En LAUVEL creemos en una atención integral y personalizada. Trabajamos desde una visión global del desarrollo,
+          la comunicación, el aprendizaje, la salud emocional y el bienestar físico.
+        </p>
+        <p>
+          Atendemos a bebés, niños, adolescentes y adultos con intervenciones estructuradas, basadas en la evidencia
+          científica y adaptadas a las necesidades de cada persona.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <ServicesGrid title="Nuestras disciplinas" services={disciplines} columns={4} />
 

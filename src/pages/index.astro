@@ -9,9 +9,9 @@ import Testimonials from '../components/sections/Testimonials.astro';
 import BookingSection from '../components/sections/BookingSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 
-import heroHome from '../assets/images/hero-home.jpeg';
-import heroHomeWide from '../assets/images/hero-home-wide.jpeg';
-import heroHomeWide2x from '../assets/images/hero-home-wide-2x.jpeg';
+import fachada from '../assets/images/fachada.jpeg';
+import fachadaWide from '../assets/images/fachada-wide.jpeg';
+import fachadaWide2x from '../assets/images/fachada-wide-2x.jpeg';
 import formBg from '../assets/images/form-bg.jpeg';
 import materials from '../assets/images/materials.jpg';
 import heroQuienes from '../assets/images/hero-quienes.jpeg';
@@ -29,10 +29,11 @@ const city = isPending(site.city) ? '' : ` en ${site.city}`;
 >
   <Hero
     title={`Centro multidisciplinar de logopedia, psicología, pedagogía y fisioterapia${city}`}
-    image={heroHome}
-    imageWide={heroHomeWide}
-    imageWide2x={heroHomeWide2x}
-    imageAlt="Recibidor de Clínica LAUVEL con zona de espera de sillones blancos y plantas"
+    split
+    image={fachada}
+    imageWide={fachadaWide}
+    imageWide2x={fachadaWide2x}
+    imageAlt="Fachada de Clínica LAUVEL con el rótulo de la clínica sobre la puerta de entrada"
     cta={{ label: primaryCtaLabel, href: '/contacto/' }}
     large
   />

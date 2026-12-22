@@ -110,7 +110,7 @@ const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAA
       <h1
         class:list={[
           'max-w-4xl font-display font-medium text-white',
-          large ? 'text-[2.5rem] md:text-6xl lg:text-[4.35rem]' : 'text-[2.35rem] md:text-5xl lg:text-[3.9rem]',
+          large ? `text-[2.5rem] md:text-6xl ${split ? 'lg:text-[3.6rem]' : 'lg:text-[4.35rem]'}` : 'text-[2.35rem] md:text-5xl lg:text-[3.9rem]',
         ]}
       >
         {title}
